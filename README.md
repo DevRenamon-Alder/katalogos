@@ -38,6 +38,12 @@ Every mod's release carries two files:
 | `version` | for `mod`, the released version; for `repo`, an optional fixed release (`x.y.z`) instead of the newest one |
 | `unofficial` | for `mod`: `true` for a mod kept here that is not official. A launcher that knows the mark lists it after the official mods, without the Official badge |
 | `official` | for `repo`: `true` for a Project Holon mod kept in its own repository, of Project-Holon or of OukilIl. A launcher that knows the mark shows it with the Official badge, among the official mods |
+| `tags` | one to three tags, in place of the mod's own. The launcher sorts its Mods page by them (from eidos 0.3.2), the first tag first |
+
+The launcher has a category for these tags: `quality of life`, `overworld`,
+`battle`, `difficulty`, `challenge`, `randomizer`, `rom hack`, `translation`,
+`pokemon`, `graphics`, `music`, `online`, `multiplayer` and `achievements`.
+A mod with none of them is under Other.
 
 Where the launcher reads the files:
 
@@ -82,6 +88,7 @@ mod's README.
 | Mod | What it is |
 |---|---|
 | [Pokémon Versão Branca (Português)](https://github.com/OukilIl/versao-branca) | Pokémon White in Portuguese: Versão Branca 1.0 by Elite dos Quatro Traduções, converted by bryanalvesov-sys; Pokemon White |
+| [Pokémon Versão Preta (Português)](https://github.com/lucasliet/versao-preta) | Pokémon Black in Portuguese: Versão Preta 1.0 by Elite dos Quatro Traduções, converted by lucasliet, with eidos's own interface in Portuguese; Pokemon Black |
 
 A new version of an official mod: raise `version` in its `mod/eidos_mod.txt`
 and in `index.json`, in the same pull request. Once it is on `main`, the
