@@ -37,7 +37,7 @@ Every mod's release carries two files:
 | `repo` | another mod's GitHub repository, `owner/name` |
 | `version` | for `mod`, the released version; for `repo`, an optional fixed release (`x.y.z`) instead of the newest one |
 | `unofficial` | for `mod`: `true` for a mod kept here that is not official. A launcher that knows the mark lists it after the official mods, without the Official badge |
-| `official` | for `repo`: `true` for a Project Holon mod kept in its own repository. A launcher that knows the mark shows it with the Official badge, among the official mods |
+| `official` | for `repo`: `true` for a Project Holon mod kept in its own repository, of Project-Holon or of OukilIl. A launcher that knows the mark shows it with the Official badge, among the official mods |
 
 Where the launcher reads the files:
 
@@ -55,6 +55,8 @@ Where the launcher reads the files:
 | [Smart Trainers](mods/smart-trainers) | trainers battle like a thinking player: they learn your Pokemon in battle, switch and set up; needs eidos 0.2.3 |
 | [RetroAchievements](mods/retroachievements) | earn RetroAchievements while you play: sign in from its own Settings tab; needs eidos 0.2.7 |
 | [arkhipelagos](https://github.com/Project-Holon/arkhipelagos) | a randomizer: play a shuffled game alone, share one world with other eidos players, or join an Archipelago room |
+| [Following Pokemon](https://github.com/OukilIl/following-pokemon) | the first Pokemon of the party walks behind you, with sprites for the Unova Pokemon; all four games; needs eidos 0.3.1 |
+| [Natural Field Moves](https://github.com/OukilIl/natural-field-moves) | Pokemon use field moves they could learn without knowing them; all four games; needs eidos 0.3.1 |
 
 ## Unofficial conversions
 
@@ -114,7 +116,7 @@ The workflows use the `katalogos` packer and checker from
 built from a fixed tag. To try a mod locally:
 
 ```
-cargo install --git https://github.com/Project-Holon/morphe --tag v0.13.3 katalogos --locked
+cargo install --git https://github.com/Project-Holon/morphe --tag v0.14.1 katalogos --locked
 katalogos pack path/to/mod --repo you/your-mod --version 1.0.0 --out dist
 katalogos inspect dist/mod.json dist/mod.bw
 ```

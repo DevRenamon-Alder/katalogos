@@ -40,7 +40,7 @@ writes it by hand.
 | `path` | | an official mod's folder, `mods/<id>`; absent for another mod |
 | `official` | | true for a mod of this repository |
 | `multiplayer` | manifest `multiplayer` | the mod's multiplayer number, when it takes part in multiplayer |
-| `games` | manifest `game` | `black`, `white` or both: `game = black` or `game = white` limits the mod to that game, and a mod without a `game` line works on both. An older manifest's cartridge code (`IRBO`) counts as its game, whatever the language |
+| `games` | manifest `games`, else `game` | the names in `games = black white black2 white2`, any of them. Without that line `black`, `white` or both: `game = black` or `game = white` limits the mod to that game, and a mod without a `game` line works on both. An older manifest's cartridge code (`IRBO`) counts as its game, whatever the language |
 | `game_code` | manifest `game` | an older manifest's cartridge code (`IRBO`: Black, English), when it has one |
 | `tags` | manifest `tags` | lower case, from `tags = challenge, rules` |
 | `links` | manifest `link` lines | pages about the mod or its makers, in order: `link = Text \| https://...` becomes `{"text": "Text", "url": "https://..."}`; absent when the manifest has none. A line whose address is not https is left out |
