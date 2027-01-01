@@ -66,7 +66,7 @@ name        = Some Mod
 description = What the mod does, in a sentence or two.
 author      = someone
 version     = 1.0.0
-game        = IRBO
+games       = black white black2 white2
 tags        = challenge, money
 icon        = item 4
 ```

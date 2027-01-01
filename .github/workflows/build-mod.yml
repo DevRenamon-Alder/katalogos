@@ -13,7 +13,11 @@
 #       uses: Project-Holon/katalogos/.github/workflows/build-mod.yml@main
 #
 # On a tag v1.2.0 it packs the mod folder into mod.bw, writes mod.json and
-# publishes both as the release v1.2.0.
+# publishes both as the release v1.2.0.  A release made on the website makes
+# its tag itself and is there already: the two files are added to it.
+#
+# What goes wrong is said as an annotation (::error), which the run's page
+# shows without opening the log.
 name: build mod
 
 on:
@@ -35,6 +39,19 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - name: Look for the mod
+        env:
+          DIR: ${{ inputs.mod-dir }}
+        run: |
+          if [ ! -f "$DIR/eidos_mod.txt" ]; then
+            at=$(find . -name eidos_mod.txt -not -path './.git/*' | head -n 1)
+            if [ -n "$at" ]; then
+              echo "::error title=The mod is in the wrong place::There is no $DIR/eidos_mod.txt, but there is ${at#./}. Move the mod's files into the folder $DIR."
+            else
+              echo "::error title=No mod in this repository::There is no $DIR/eidos_mod.txt. Upload the mod's files into a folder named $DIR, then publish a new version."
+            fi
+            exit 1
+          fi
       - uses: Project-Holon/katalogos/.github/actions/setup@main
         with:
           clang: ${{ inputs.build != '' }}
@@ -42,7 +59,15 @@ jobs:
         if: inputs.build != ''
         run: ${{ inputs.build }}
       - name: Pack mod.bw and write mod.json
-        run: katalogos pack "${{ inputs.mod-dir }}" --repo "${GITHUB_REPOSITORY}" --version "${GITHUB_REF_NAME}" --out dist
+        env:
+          DIR: ${{ inputs.mod-dir }}
+        run: |
+          if ! katalogos pack "$DIR" --repo "${GITHUB_REPOSITORY}" --version "${GITHUB_REF_NAME}" --out dist 2> said.txt; then
+            cat said.txt
+            echo "::error title=The mod was not packed::$(tail -n 1 said.txt)"
+            exit 1
+          fi
+          cat said.txt
       - name: Check them as the index will
         run: katalogos inspect dist/mod.json dist/mod.bw
       - name: Publish the release
@@ -52,5 +77,9 @@ jobs:
           name=$(python3 -c "import json; print(json.load(open('dist/mod.json'))['name'])")
           set -- dist/mod.bw dist/mod.json
           [ -f dist/icon.png ] && set -- "$@" dist/icon.png
-          gh release create "${GITHUB_REF_NAME}" "$@" \
-            --repo "${GITHUB_REPOSITORY}" --title "${name} ${GITHUB_REF_NAME}" --generate-notes
+          if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "$@" --repo "${GITHUB_REPOSITORY}" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" "$@" \
+              --repo "${GITHUB_REPOSITORY}" --title "${name} ${GITHUB_REF_NAME}" --generate-notes
+          fi
